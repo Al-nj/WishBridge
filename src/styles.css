@@ -1,0 +1,175 @@
+/* Tailwind v4 entry. Load local CSS packages here; remote fonts belong in the root document head. */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-dye-blue: var(--brand-dye-blue);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-terracotta: var(--brand-terracotta);
+  --color-brand-brass: var(--brand-brass);
+  --color-brand-palm: var(--brand-palm);
+  --color-brand-ink: var(--brand-ink);
+}
+
+:root {
+  --radius: 14px;
+  --brand-indigo: oklch(0.2923 0.0689 265.35);
+  --brand-dye-blue: oklch(0.4815 0.1178 263.38);
+  --brand-paper: oklch(0.9541 0.0188 83.06);
+  --brand-terracotta: oklch(0.5929 0.1522 33.43);
+  --brand-brass: oklch(0.7288 0.1150 84.38);
+  --brand-palm: oklch(0.5375 0.0874 155.73);
+  --brand-ink: oklch(0.2376 0.0114 285.50);
+  --terracotta: var(--brand-terracotta);
+  --brass: var(--brand-brass);
+  --background: oklch(0.9541 0.0188 83.06);
+  --foreground: oklch(0.2376 0.0114 285.50);
+  --card: oklch(0.9795 0.0098 87.47);
+  --card-foreground: oklch(0.2376 0.0114 285.50);
+  --popover: oklch(0.9795 0.0098 87.47);
+  --popover-foreground: oklch(0.2376 0.0114 285.50);
+  --primary: oklch(0.5929 0.1522 33.43);
+  --primary-foreground: oklch(0.2376 0.0114 285.50);
+  --secondary: oklch(0.9277 0.0194 80.12);
+  --secondary-foreground: oklch(0.2923 0.0689 265.35);
+  --muted: oklch(0.9277 0.0194 80.12);
+  --muted-foreground: oklch(0.4966 0.0142 290.98);
+  --accent: oklch(0.9138 0.0296 78.26);
+  --accent-foreground: oklch(0.2923 0.0689 265.35);
+  --destructive: oklch(0.53 0.17 29);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.8705 0.0243 79.73);
+  --input: oklch(0.8705 0.0243 79.73);
+  --ring: oklch(0.4815 0.1178 263.38);
+  --chart-1: oklch(0.5929 0.1522 33.43);
+  --chart-2: oklch(0.5375 0.0874 155.73);
+  --chart-3: oklch(0.4815 0.1178 263.38);
+  --chart-4: oklch(0.7288 0.1150 84.38);
+  --chart-5: oklch(0.2923 0.0689 265.35);
+  --sidebar: oklch(0.9795 0.0098 87.47);
+  --sidebar-foreground: oklch(0.2376 0.0114 285.50);
+  --sidebar-primary: oklch(0.5929 0.1522 33.43);
+  --sidebar-primary-foreground: oklch(0.2376 0.0114 285.50);
+  --sidebar-accent: oklch(0.9277 0.0194 80.12);
+  --sidebar-border: oklch(0.8705 0.0243 79.73);
+  --sidebar-ring: oklch(0.4815 0.1178 263.38);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.2085 0.0394 267.61);
+  --foreground: oklch(0.9541 0.0188 83.06);
+  --card: oklch(0.2923 0.0689 265.35);
+  --card-foreground: oklch(0.9541 0.0188 83.06);
+  --popover: oklch(0.3396 0.0720 265.86);
+  --popover-foreground: oklch(0.9541 0.0188 83.06);
+  --primary: oklch(0.5929 0.1522 33.43);
+  --primary-foreground: oklch(0.2376 0.0114 285.50);
+  --secondary: oklch(0.3883 0.0602 264.01);
+  --secondary-foreground: oklch(0.9541 0.0188 83.06);
+  --muted: oklch(0.3883 0.0602 264.01);
+  --muted-foreground: oklch(0.8378 0.0210 264.45);
+  --accent: oklch(0.3883 0.0602 264.01);
+  --accent-foreground: oklch(0.9541 0.0188 83.06);
+  --destructive: oklch(0.63 0.17 26);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.4681 0.0575 264.31);
+  --input: oklch(0.4681 0.0575 264.31);
+  --ring: oklch(0.7288 0.1150 84.38);
+  --chart-1: oklch(0.7288 0.1150 84.38);
+  --chart-2: oklch(0.5929 0.1522 33.43);
+  --chart-3: oklch(0.5375 0.0874 155.73);
+  --chart-4: oklch(0.66 0.1 246);
+  --chart-5: oklch(0.76 0.09 78);
+  --sidebar: oklch(0.2602 0.0515 265.61);
+  --sidebar-foreground: oklch(0.9541 0.0188 83.06);
+  --sidebar-primary: oklch(0.5929 0.1522 33.43);
+  --sidebar-primary-foreground: oklch(0.2376 0.0114 285.50);
+  --sidebar-accent: oklch(0.3883 0.0602 264.01);
+  --sidebar-border: oklch(0.4681 0.0575 264.31);
+  --sidebar-ring: oklch(0.7288 0.1150 84.38);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--brand-brass);
+    color: var(--brand-ink);
+  }
+}
+
+.wish-slip-paper {
+  background-color: var(--brand-paper);
+  background-image: url("/wish-slip-mask.svg");
+  background-position: top;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  clip-path: polygon(0 1.8%, 2.2% 2.3%, 4.3% 1.8%, 6.7% 2.2%, 9% 1.7%, 11.6% 2.2%, 14% 1.8%, 16.4% 2.2%, 18.8% 1.6%, 21.3% 2.2%, 23.8% 1.8%, 26.4% 2.1%, 29% 1.7%, 31.5% 2.2%, 34.2% 1.7%, 37% 2.2%, 39.5% 1.8%, 42% 2.2%, 44.6% 1.6%, 47.1% 2.1%, 49.8% 1.8%, 52.3% 2.2%, 55% 1.7%, 57.4% 2.2%, 60.2% 1.7%, 62.7% 2.2%, 65.2% 1.8%, 68% 2.2%, 70.5% 1.7%, 73% 2.2%, 75.6% 1.7%, 78% 2.2%, 80.7% 1.8%, 83.3% 2.2%, 86% 1.8%, 88.4% 2.2%, 91% 1.7%, 93.5% 2.2%, 96% 1.8%, 98% 2.2%, 100% 1.8%, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
